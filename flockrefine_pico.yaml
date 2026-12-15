@@ -1,0 +1,33 @@
+upstream_config: configs/deimv2/deimv2_hgnetv2_pico_coco.yml
+
+pico_overrides:
+  num_classes: 1
+  remap_mscoco_category: false
+  eval_spatial_size: [1024, 1024]
+  HGNetv2:
+    name: Pico
+    return_idx: [2]  # FlockRefine-Pico exposes stages [1, 2] in its constructor.
+    pretrained: false
+  LiteEncoder:
+    in_channels: [512]
+    feat_strides: [16]
+    hidden_dim: 112
+    eval_spatial_size: [1024, 1024]
+  DEIMTransformer:
+    feat_channels: [112, 112]
+    feat_strides: [16, 32]
+    hidden_dim: 112
+    num_levels: 2
+    num_layers: 3
+    num_queries: 200
+    num_points: [4, 2]
+    dim_feedforward: 320
+    eval_spatial_size: [1024, 1024]
+  matcher:
+    matcher_change_epoch: 60
+
+detail_branch:
+  detail_in_channels: 256
+  detail_channels: 32
+  detail_groups: 8
+small_box_weight: 0.25

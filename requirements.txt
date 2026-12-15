@@ -1,0 +1,10 @@
+# Reference environment: Python 3.12.14 (from the Python 3.12 series)
+# Install a matching torch/torchvision CPU or CUDA build for your platform.
+torch==2.14.0
+torchvision==0.29.0
+numpy==2.5.2
+scipy==1.18.0
+PyYAML==6.0.3
+Pillow==12.2.0
+faster-coco-eval==1.8.0
+tensorboard==2.21.0
